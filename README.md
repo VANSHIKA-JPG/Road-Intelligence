@@ -1,10 +1,55 @@
-# Road Intelligence — AI Road Safety Monitor
+# 🚦 Road Intelligence — AI Road Safety Monitor
 
-An end-to-end deep learning road-safety system that combines **traffic-sign classification, road-object detection, drivable-area segmentation, spatial reasoning, and temporal risk analysis** to analyze dashcam/road videos.
+> **An end-to-end deep learning system for spatial and temporal road-scene understanding from dashcam video.**
 
-The final application integrates **ResNet-18, YOLO11n, U-Net, and LSTM** models into a Python-based pipeline and presents the results through a custom **Streamlit Road Intelligence dashboard**.
+Road Intelligence combines **YOLO11n object detection, U-Net drivable-area segmentation, ResNet-18 traffic-sign recognition, spatial reasoning, and LSTM-based temporal modelling** to analyze road scenes and estimate application-level risk over time.
+
+<p align="center">
+  <img src="assets/road-intelligence-dashboard.jpg"
+       alt="Road Intelligence Dashboard"
+       width="900">
+</p>
+
+<p align="center">
+  <b>PERCEPTION → CONTEXT → TEMPORAL → DECISION</b>
+</p>
 
 ---
+
+## 📊 Key Results
+
+| Component | Result |
+|---|---:|
+| ResNet-18 Traffic-Sign Classification | **90.06% Test Accuracy** |
+| YOLO11n Road-Object Detection | **39.5% mAP@50** |
+| U-Net Drivable-Area Segmentation | **94.32% Validation IoU** |
+| LSTM Temporal Risk Model | **78.26% Risk Recall** |
+| LSTM Temporal Risk Model | **67.92% Risk F1** |
+| Integrated Pipeline | **8.27 FPS** |
+| Average Pipeline Latency | **120.97 ms/frame** |
+
+---
+
+## 🧠 Intelligence Pipeline
+
+```text
+ROAD / DASHCAM VIDEO
+        ↓
+ YOLO11n + U-Net
+        ↓
+ SPATIAL REASONING
+        ↓
+14 PERCEPTION FEATURES
+        ↓
+15-STEP TEMPORAL WINDOW
+        ↓
+       LSTM
+        ↓
+  RISK PROBABILITY
+        ↓
+    RISK ENGINE
+        ↓
+LOW / MEDIUM / HIGH
 
 ## Project Overview
 
@@ -486,7 +531,7 @@ The dashboard reports the performance measured for the currently analyzed video.
 # Project Structure
 
 ```text
-traffic-sign-road-safety-monitor/
+road-intelligence/
 |
 |-- app.py
 |-- requirements.txt
@@ -549,8 +594,8 @@ traffic-sign-road-safety-monitor/
 Clone the repository:
 
 ```bash
-git clone https://github.com/VANSHIKA-JPG/traffic-sign-road-safety-monitor.git
-cd traffic-sign-road-safety-monitor
+git clone https://github.com/VANSHIKA-JPG/road-intelligence.git
+cd road-intelligence
 ```
 
 Create a virtual environment:
@@ -644,20 +689,6 @@ Potential improvements include:
 - Higher real-time throughput
 - Risk-threshold calibration using larger validation datasets
 - More extensive robustness testing across weather and lighting conditions
-
----
-
-# Key Results
-
-| Component | Result |
-|---|---:|
-| ResNet-18 Traffic-Sign Classification | **90.06% Accuracy** |
-| YOLO11n Road-Object Detection | **39.5% mAP@50** |
-| U-Net Drivable-Area Segmentation | **94.32% Validation IoU** |
-| LSTM v1 Risk Recall | **78.26%** |
-| LSTM v1 Risk F1 | **67.92%** |
-| Integrated Pipeline | **8.27 FPS** |
-| Integrated Pipeline Latency | **120.97 ms/frame** |
 
 ---
 
